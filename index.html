@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TEAM CLEM — Commande T-shirts Lamotte 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  :root {
+    --rouge: #C8102E;
+    --rouge-fonce: #8B0A1F;
+    --rouge-soft: #FDECEF;
+    --bleu: #1F3864;
+    --bleu-clair: #2E75B6;
+    --bleu-soft: #EAF1FA;
+    --gris-900: #1A1A1A;
+    --gris-700: #3D3D3D;
+    --gris-500: #6B6B6B;
+    --gris-300: #D5D5D5;
+    --gris-100: #F4F5F7;
+    --gris-50: #FAFBFC;
+    --blanc: #FFFFFF;
+    --ombre-sm: 0 1px 2px rgba(15,23,42,.06), 0 1px 3px rgba(15,23,42,.05);
+    --ombre-md: 0 4px 16px rgba(15,23,42,.06), 0 2px 6px rgba(15,23,42,.04);
+    --ombre-lg: 0 12px 40px rgba(15,23,42,.10), 0 4px 12px rgba(15,23,42,.05);
+    --radius: 14px;
+    --radius-lg: 22px;
+    --transition: 200ms cubic-bezier(.4,0,.2,1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background:
+      radial-gradient(1200px 600px at 10% -10%, rgba(200,16,46,.07), transparent 60%),
+      radial-gradient(900px 500px at 100% 10%, rgba(31,56,100,.08), transparent 60%),
+      var(--gris-50);
+    margin: 0;
+    padding: 24px 16px 120px;
+    color: var(--gris-900);
+    line-height: 1.55;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+  }
+
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    background: var(--blanc);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--ombre-lg);
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    position: relative;
+    background:
+      radial-gradient(800px 300px at 20% 0%, rgba(255,255,255,.18), transparent 60%),
+      linear-gradient(135deg, var(--rouge) 0%, var(--rouge-fonce) 100%);
+    color: var(--blanc);
+    padding: 44px 32px 38px;
+    text-align: center;
+    overflow: hidden;
+  }
+  header::before, header::after {
+    content: '';
+    position: absolute;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.06);
+    pointer-events: none;
+  }
+  header::before { top: -90px; left: -60px; }
+  header::after  { bottom: -110px; right: -70px; width: 280px; height: 280px; }
+
+  header .kicker {
+    display: inline-block;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.18);
+    margin-bottom: 14px;
+    backdrop-filter: blur(6px);
+  }
+  header h1 {
+    font-size: clamp(28px, 6vw, 40px);
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    line-height: 1.05;
+  }
+  header .subtitle {
+    font-size: 16px;
+    font-weight: 500;
+    opacity: 0.95;
+    margin-bottom: 4px;
+  }
+  header .place {
+    font-size: 14px;
+    opacity: 0.85;
+    font-weight: 500;
+  }
+  header .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--blanc);
+    color: var(--rouge);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    margin-top: 16px;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(0,0,0,.12);
+  }
+  header .badge::before {
+    content: '📍';
+    font-size: 14px;
+  }
+
+  /* ===== MAIN ===== */
+  main { padding: 32px 28px 24px; }
+
+  .intro {
+    background: linear-gradient(135deg, var(--bleu-soft) 0%, #F4F8FC 100%);
+    border-left: 4px solid var(--bleu-clair);
+    padding: 16px 18px;
+    border-radius: 12px;
+    margin-bottom: 28px;
+    font-size: 14px;
+    color: var(--gris-700);
+  }
+  .intro strong { color: var(--bleu); font-weight: 700; }
+
+  /* ===== SECTIONS ===== */
+  section {
+    margin-bottom: 28px;
+    border: 1px solid #E8EBEF;
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    background: var(--blanc);
+    box-shadow: var(--ombre-sm);
+  }
+  section h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 18px;
+    color: var(--bleu);
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -.2px;
+  }
+  section h2 .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px; height: 30px;
+    background: var(--bleu);
+    color: var(--blanc);
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  /* ===== INPUTS ===== */
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .row.full { grid-template-columns: 1fr; }
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gris-700);
+    margin-bottom: 6px;
+    letter-spacing: .1px;
+  }
+  label .req { color: var(--rouge); }
+  input[type="text"], input[type="email"], input[type="tel"], textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--gris-300);
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: inherit;
+    color: var(--gris-900);
+    background: var(--blanc);
+    transition: border-color var(--transition), box-shadow var(--transition);
+  }
+  input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--bleu-clair);
+    box-shadow: 0 0 0 4px rgba(46,117,182,.14);
+  }
+  textarea { resize: vertical; min-height: 80px; }
+
+  /* ===== MODEL BLOCK ===== */
+  .model-block {
+    border: 1px solid #E8EBEF;
+    border-radius: var(--radius);
+    padding: 22px;
+    margin-top: 18px;
+    background: var(--gris-50);
+    position: relative;
+    overflow: hidden;
+  }
+  .model-block::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+  }
+  .model-block.homme::before { background: linear-gradient(90deg, var(--bleu), var(--bleu-clair)); }
+  .model-block.femme::before { background: linear-gradient(90deg, var(--rouge), #E94F6B); }
+
+  .model-block h3 {
+    margin: 0 0 18px;
+    font-size: 16px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--gris-900);
+    letter-spacing: -.1px;
+  }
+  .model-block h3 .puce {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .homme h3 .puce { background: var(--bleu); }
+  .femme h3 .puce { background: var(--rouge); }
+  .model-block h3 .tag-range {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    background: var(--blanc);
+    border-radius: 999px;
+    color: var(--gris-500);
+    border: 1px solid var(--gris-300);
+  }
+
+  /* ===== VISUELS ===== */
+  .visuels {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .visuel {
+    background: var(--blanc);
+    border: 1px solid #E8EBEF;
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform var(--transition), box-shadow var(--transition);
+    cursor: zoom-in;
+  }
+  .visuel:hover { transform: translateY(-3px); box-shadow: var(--ombre-md); }
+  .visuel img, .visuel svg {
+    max-width: 100%;
+    height: auto;
+    max-height: 220px;
+    object-fit: contain;
+    border-radius: 6px;
+  }
+  .visuel .legende {
+    font-size: 11px;
+    color: var(--gris-500);
+    margin-top: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+  }
+  .visuel .placeholder {
+    width: 100%;
+    aspect-ratio: 1;
+    background: var(--gris-100);
+    border: 2px dashed var(--gris-300);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gris-500);
+    font-size: 11px;
+    text-align: center;
+    padding: 10px;
+  }
+
+  /* ===== TAILLES ===== */
+  .sizes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 10px;
+  }
+  .size {
+    background: var(--blanc);
+    border: 1.5px solid var(--gris-300);
+    border-radius: 12px;
+    padding: 12px 8px;
+    text-align: center;
+    transition: border-color var(--transition), background var(--transition), transform var(--transition);
+  }
+  .size:hover { border-color: var(--bleu-clair); }
+  .size.has-qty {
+    border-color: var(--bleu-clair);
+    background: var(--bleu-soft);
+  }
+  .femme .size.has-qty {
+    border-color: var(--rouge);
+    background: var(--rouge-soft);
+  }
+  .size label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 8px;
+    color: var(--bleu);
+    font-weight: 800;
+    letter-spacing: .3px;
+  }
+  .femme .size label { color: var(--rouge); }
+  .size input {
+    width: 100%;
+    text-align: center;
+    padding: 8px 4px;
+    border: 1.5px solid var(--gris-300);
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gris-900);
+    background: var(--blanc);
+    transition: border-color var(--transition);
+    -moz-appearance: textfield;
+  }
+  .size input::-webkit-outer-spin-button,
+  .size input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  .size input:focus { outline: none; border-color: var(--bleu-clair); }
+
+  /* ===== TOTALS ===== */
+  .totals {
+    margin-top: 18px;
+    padding: 14px 18px;
+    background: var(--blanc);
+    border-radius: 12px;
+    border: 1px dashed var(--gris-300);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--gris-700);
+  }
+  .totals strong {
+    color: var(--bleu);
+    font-size: 18px;
+    font-weight: 800;
+    transition: transform var(--transition);
+  }
+  .totals strong.bump { animation: bump 350ms ease-out; }
+  @keyframes bump {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.25); color: var(--rouge); }
+    100% { transform: scale(1); }
+  }
+
+  .total-general {
+    margin-top: 20px;
+    padding: 18px 22px;
+    background: linear-gradient(135deg, var(--bleu) 0%, #2A4A7F 100%);
+    color: var(--blanc);
+    border-radius: var(--radius);
+    border: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 8px 24px rgba(31,56,100,.25);
+  }
+  .total-general span { color: var(--blanc); font-weight: 700; font-size: 15px; letter-spacing: .3px; }
+  .total-general strong { color: var(--blanc); font-size: 22px; font-weight: 900; }
+
+  /* ===== CHECKBOX ===== */
+  .checkbox-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 20px 0;
+    padding: 14px 16px;
+    background: #FFF9E8;
+    border: 1px solid #F2DC97;
+    border-radius: 12px;
+  }
+  .checkbox-row input[type="checkbox"] {
+    width: 20px; height: 20px;
+    margin-top: 1px;
+    accent-color: var(--rouge);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .checkbox-row label {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--gris-700);
+    line-height: 1.5;
+    cursor: pointer;
+  }
+
+  /* ===== ACTIONS ===== */
+  .actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid #ECEEF1;
+  }
+  button {
+    padding: 14px 26px;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+    letter-spacing: .2px;
+  }
+  button:hover { transform: translateY(-1px); }
+  button:active { transform: translateY(0); }
+  .btn-primary {
+    background: var(--rouge);
+    color: var(--blanc);
+    box-shadow: 0 4px 14px rgba(200,16,46,.30);
+  }
+  .btn-primary:hover {
+    background: var(--rouge-fonce);
+    box-shadow: 0 8px 22px rgba(200,16,46,.40);
+  }
+  .btn-secondary {
+    background: var(--blanc);
+    color: var(--bleu);
+    border: 1.5px solid var(--gris-300);
+  }
+  .btn-secondary:hover { border-color: var(--bleu-clair); }
+
+  /* ===== STICKY BAR MOBILE ===== */
+  .sticky-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--blanc);
+    border-top: 1px solid var(--gris-300);
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    z-index: 90;
+    box-shadow: 0 -4px 20px rgba(0,0,0,.08);
+  }
+  .sticky-bar .count {
+    font-size: 13px;
+    color: var(--gris-700);
+    font-weight: 600;
+  }
+  .sticky-bar .count b {
+    color: var(--bleu);
+    font-size: 17px;
+    font-weight: 800;
+    display: block;
+  }
+  .sticky-bar button {
+    padding: 12px 18px;
+    font-size: 14px;
+    flex: 1;
+    max-width: 220px;
+  }
+
+  /* ===== TOAST ===== */
+  .toast {
+    position: fixed;
+    bottom: 90px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--gris-900);
+    color: var(--blanc);
+    padding: 14px 22px;
+    border-radius: 999px;
+    box-shadow: 0 12px 32px rgba(0,0,0,.25);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 250ms, transform 250ms;
+    z-index: 1000;
+    font-weight: 600;
+    font-size: 14px;
+    max-width: 90vw;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    text-align: center;
+    padding: 22px 16px;
+    font-size: 12px;
+    color: var(--gris-500);
+    border-top: 1px solid #ECEEF1;
+    background: var(--gris-50);
+  }
+
+  /* ===== THANKYOU ===== */
+  #thankyou {
+    text-align: center;
+    padding: 60px 24px;
+  }
+  #thankyou .check {
+    width: 80px; height: 80px;
+    margin: 0 auto 20px;
+    background: linear-gradient(135deg, #2DC678, #1FA862);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--blanc);
+    font-size: 42px;
+    box-shadow: 0 12px 32px rgba(45,198,120,.30);
+    animation: pop 400ms cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes pop {
+    0% { transform: scale(0); }
+    100% { transform: scale(1); }
+  }
+  #thankyou h2 {
+    color: var(--bleu);
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+  #thankyou p { color: var(--gris-700); margin-bottom: 8px; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 720px) {
+    body { padding: 12px 8px 100px; }
+    .wrap { border-radius: 18px; }
+    header { padding: 32px 20px 28px; }
+    main { padding: 22px 18px 18px; }
+    section { padding: 18px; border-radius: 16px; }
+    .model-block { padding: 16px; }
+    .visuels { grid-template-columns: 1fr; }
+    .visuel img { max-height: 280px; }
+    .actions { display: none; }
+    .sticky-bar { display: flex; }
+    .row { grid-template-columns: 1fr; }
+    .model-block h3 { font-size: 15px; flex-wrap: wrap; }
+    .model-block h3 .tag-range { margin-left: 0; order: 3; width: 100%; text-align: center; margin-top: 4px; }
+    .total-general { padding: 16px 18px; }
+    .total-general strong { font-size: 20px; }
+    .toast { bottom: 100px; }
+    .sizes { grid-template-columns: repeat(auto-fill, minmax(82px, 1fr)); gap: 8px; }
+    .size { padding: 10px 6px; }
+  }
+
+  @media (max-width: 380px) {
+    .sizes { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  @media print {
+    body { background: var(--blanc); padding: 0; }
+    .wrap { box-shadow: none; }
+    .actions, .sticky-bar, footer { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="kicker">Édition 2026</span>
+    <h1>TEAM CLEM</h1>
+    <p class="subtitle">Commande T-shirts — Championnats de France</p>
+    <p class="place">Lamotte-Beuvron 2026</p>
+    <span class="badge">Retrait au CHEM — Meudon</span>
+  </header>
+
+  <main>
+    <div class="intro">
+      <strong>Soutenez nos cavalières !</strong> Choisissez le ou les modèles, indiquez les quantités par taille,
+      puis validez la commande. Vous recevrez automatiquement un PDF récapitulatif,
+      et votre commande sera ajoutée à la commande groupée.
+      Retrait au <strong>CHEM — Meudon</strong>.
+    </div>
+
+    <form id="orderForm"
+          name="commande-team-clem"
+          method="POST"
+          action="https://api.web3forms.com/submit"
+          onsubmit="return handleSubmit(event)">
+      <!-- Configuration Web3Forms : envoie un email à info@vizybl.com à chaque commande -->
+      <input type="hidden" name="access_key" value="5bc2e5e1-02e3-438c-8e00-2f4382cad434">
+      <input type="hidden" name="subject" id="subjectInput" value="Nouvelle commande TEAM CLEM">
+      <input type="hidden" name="from_name" value="Commande TEAM CLEM">
+      <input type="hidden" name="botcheck"> <!-- anti-spam Web3Forms -->
+      <input type="hidden" name="redirect" value="false">
+
+      <section>
+        <h2><span class="num">1</span>Titulaire</h2>
+        <div class="row">
+          <div>
+            <label>Prénom <span class="req">*</span></label>
+            <input type="text" id="cavPrenom" name="prenom" required autocomplete="given-name">
+          </div>
+          <div>
+            <label>Nom <span class="req">*</span></label>
+            <input type="text" id="cavNom" name="nom" required autocomplete="family-name">
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2><span class="num">2</span>T-shirts à commander</h2>
+        <p style="font-size:13.5px;color:var(--gris-500);margin:0 0 14px;">
+          Indiquez les quantités par taille. Laissez à 0 les tailles non commandées. Vous pouvez commander des deux modèles.
+        </p>
+
+        <div class="model-block homme">
+          <h3>
+            <span class="puce"></span>
+            T-shirt HOMME (col rond)
+            <span class="tag-range">XXS → 5XL</span>
+          </h3>
+          <div class="visuels">
+            <div class="visuel">
+              <img src="homme-porte.jpg" alt="T-shirt Homme porté"
+                   onerror="this.outerHTML='<div class=&quot;placeholder&quot;>Photo manquante :<br><code>homme-porte.jpg</code></div>'">
+              <div class="legende">Porté</div>
+            </div>
+            <div class="visuel">
+              <img src="homme-face.jpg" alt="T-shirt Homme face avec logo MEUDON"
+                   onerror="this.outerHTML='<div class=&quot;placeholder&quot;>Photo manquante :<br><code>homme-face.jpg</code></div>'">
+              <div class="legende">Face — logo MEUDON</div>
+            </div>
+            <div class="visuel">
+              <img src="homme-dos.jpg" alt="T-shirt Homme dos TEAM CLEM"
+                   onerror="this.outerHTML='<div class=&quot;placeholder&quot;>Photo manquante :<br><code>homme-dos.jpg</code></div>'">
+              <div class="legende">Dos — TEAM CLEM</div>
+            </div>
+          </div>
+          <div class="sizes" id="sizesHomme"></div>
+          <div class="totals">
+            <span>Total T-shirts Homme</span>
+            <strong id="totalHomme">0</strong>
+          </div>
+        </div>
+
+        <div class="model-block femme">
+          <h3>
+            <span class="puce"></span>
+            T-shirt FEMME (col V)
+            <span class="tag-range">XS → 2XL</span>
+          </h3>
+          <div class="visuels">
+            <div class="visuel">
+              <img src="femme-porte.jpg" alt="T-shirt Femme porté"
+                   onerror="this.outerHTML='<div class=&quot;placeholder&quot;>Photo manquante :<br><code>femme-porte.jpg</code></div>'">
+              <div class="legende">Porté</div>
+            </div>
+            <div class="visuel">
+              <img src="femme-face.jpg" alt="T-shirt Femme face avec logo MEUDON"
+                   onerror="this.outerHTML='<div class=&quot;placeholder&quot;>Photo manquante :<br><code>femme-face.jpg</code></div>'">
+              <div class="legende">Face — logo MEUDON</div>
+            </div>
+            <div class="visuel">
+              <img src="femme-dos.jpg" alt="T-shirt Femme dos TEAM CLEM"
+                   onerror="this.outerHTML='<div class=&quot;placeholder&quot;>Photo manquante :<br><code>femme-dos.jpg</code></div>'">
+              <div class="legende">Dos — TEAM CLEM</div>
+            </div>
+          </div>
+          <div class="sizes" id="sizesFemme"></div>
+          <div class="totals">
+            <span>Total T-shirts Femme</span>
+            <strong id="totalFemme">0</strong>
+          </div>
+        </div>
+
+        <div class="totals total-general">
+          <span>TOTAL GÉNÉRAL</span>
+          <strong id="totalGeneral">0 T-shirt(s)</strong>
+        </div>
+      </section>
+
+      <div class="checkbox-row">
+        <input type="checkbox" id="confirm" name="confirmation" value="oui" required>
+        <label for="confirm">
+          Je confirme ma commande et je m'engage à la régler lors du retrait au <strong>CHEM — Meudon</strong>.
+        </label>
+      </div>
+
+      <input type="hidden" name="total_homme" id="totalHommeInput" value="0">
+      <input type="hidden" name="total_femme" id="totalFemmeInput" value="0">
+      <input type="hidden" name="total_general" id="totalGeneralInput" value="0">
+      <input type="hidden" name="recapitulatif" id="recapInput" value="">
+      <input type="hidden" name="date_commande" id="dateInput" value="">
+
+      <div class="actions">
+        <button type="button" class="btn-secondary" onclick="window.print()">Imprimer</button>
+        <button type="submit" class="btn-primary">Valider la commande & télécharger le PDF</button>
+      </div>
+    </form>
+
+    <div id="thankyou" style="display:none;">
+      <div class="check">✓</div>
+      <h2>Commande enregistrée — Merci !</h2>
+      <p>Votre bon de commande a été téléchargé et la commande a été transmise.</p>
+      <p>Retrait au <strong>CHEM — Meudon</strong>. À très vite !</p>
+      <button class="btn-secondary" onclick="location.reload()" style="margin-top:22px;">Passer une autre commande</button>
+    </div>
+  </main>
+
+  <footer>
+    TEAM CLEM — Opération Championnats de France Lamotte-Beuvron 2026 — Retrait CHEM Meudon
+  </footer>
+</div>
+
+<!-- Mobile sticky CTA -->
+<div class="sticky-bar" id="stickyBar">
+  <div class="count">
+    Total commande
+    <b id="stickyCount">0 T-shirt(s)</b>
+  </div>
+  <button type="button" class="btn-primary" onclick="document.getElementById('orderForm').requestSubmit()">Valider</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const TAILLES_HOMME = ["XXS","XS","S","M","L","XL","XXL","3XL","4XL","5XL"];
+const TAILLES_FEMME = ["XS","S","M","L","XL","XXL"];
+
+function buildSizes(containerId, tailles, prefix) {
+  const c = document.getElementById(containerId);
+  const modele = prefix === 'H' ? 'Homme' : 'Femme';
+  tailles.forEach(t => {
+    const div = document.createElement('div');
+    div.className = 'size';
+    div.id = `size_${prefix}_${t}`;
+    div.innerHTML = `<label>${t}</label><input type="number" min="0" inputmode="numeric" pattern="[0-9]*" value="0" id="${prefix}_${t}" name="${modele}_${t}" oninput="updateTotals()">`;
+    c.appendChild(div);
+  });
+}
+buildSizes('sizesHomme', TAILLES_HOMME, 'H');
+buildSizes('sizesFemme', TAILLES_FEMME, 'F');
+
+function getQty(prefix, taille) {
+  const v = parseInt(document.getElementById(`${prefix}_${taille}`).value, 10);
+  return isNaN(v) || v < 0 ? 0 : v;
+}
+
+let lastTotal = 0;
+function updateTotals() {
+  const tH = TAILLES_HOMME.reduce((s,t) => s + getQty('H', t), 0);
+  const tF = TAILLES_FEMME.reduce((s,t) => s + getQty('F', t), 0);
+  const total = tH + tF;
+
+  document.getElementById('totalHomme').textContent = tH;
+  document.getElementById('totalFemme').textContent = tF;
+  document.getElementById('totalGeneral').textContent = total + ' T-shirt(s)';
+  document.getElementById('stickyCount').textContent = total + ' T-shirt(s)';
+
+  // Visual feedback on size tiles
+  TAILLES_HOMME.forEach(t => {
+    const tile = document.getElementById(`size_H_${t}`);
+    tile.classList.toggle('has-qty', getQty('H', t) > 0);
+  });
+  TAILLES_FEMME.forEach(t => {
+    const tile = document.getElementById(`size_F_${t}`);
+    tile.classList.toggle('has-qty', getQty('F', t) > 0);
+  });
+
+  // Bump animation on total change
+  if (total !== lastTotal) {
+    const el = document.getElementById('totalGeneral');
+    el.classList.remove('bump');
+    void el.offsetWidth;
+    el.classList.add('bump');
+    lastTotal = total;
+  }
+}
+
+function val(id) { return document.getElementById(id).value.trim(); }
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+function buildRecap() {
+  const lines = [];
+  const titulaire = `${val('cavPrenom')} ${val('cavNom')}`.trim() || '—';
+  lines.push(`Titulaire : ${titulaire}`);
+  let tH = 0, tF = 0;
+  TAILLES_HOMME.forEach(t => {
+    const q = getQty('H', t);
+    if (q > 0) { lines.push(`Homme ${t}: ${q}`); tH += q; }
+  });
+  TAILLES_FEMME.forEach(t => {
+    const q = getQty('F', t);
+    if (q > 0) { lines.push(`Femme ${t}: ${q}`); tF += q; }
+  });
+  lines.push(`— Total Homme: ${tH}`);
+  lines.push(`— Total Femme: ${tF}`);
+  lines.push(`— TOTAL: ${tH + tF}`);
+  return lines.join(' | ');
+}
+
+async function handleSubmit(e) {
+  e.preventDefault();
+  const tH = TAILLES_HOMME.reduce((s,t) => s + getQty('H', t), 0);
+  const tF = TAILLES_FEMME.reduce((s,t) => s + getQty('F', t), 0);
+  if (tH + tF === 0) {
+    showToast("Veuillez indiquer au moins 1 T-shirt.");
+    return false;
+  }
+
+  document.getElementById('totalHommeInput').value = tH;
+  document.getElementById('totalFemmeInput').value = tF;
+  document.getElementById('totalGeneralInput').value = tH + tF;
+  document.getElementById('recapInput').value = buildRecap();
+  document.getElementById('dateInput').value = new Date().toLocaleString('fr-FR');
+  // Sujet personnalisé de l'email envoyé à info@vizybl.com
+  document.getElementById('subjectInput').value =
+    `🎽 Commande TEAM CLEM — ${val('cavPrenom')} ${val('cavNom')} (${tH + tF} T-shirt${tH + tF > 1 ? 's' : ''})`;
+
+  generatePDF();
+
+  // Envoi de la commande par email via Web3Forms (destinataire : info@vizybl.com)
+  const form = document.getElementById('orderForm');
+  const formData = new FormData(form);
+
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: formData
+    });
+    const data = await res.json();
+    if (data.success) {
+      document.getElementById('orderForm').style.display = 'none';
+      document.getElementById('stickyBar').style.display = 'none';
+      document.getElementById('thankyou').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      showToast("PDF généré ✓ — L'envoi email a échoué : " + (data.message || 'erreur inconnue'));
+    }
+  } catch (err) {
+    showToast("PDF généré ✓ — L'envoi email n'a pas fonctionné (vérifiez votre connexion).");
+  }
+  return false;
+}
+
+async function generatePDF() {
+  const tH = TAILLES_HOMME.reduce((s,t) => s + getQty('H', t), 0);
+  const tF = TAILLES_FEMME.reduce((s,t) => s + getQty('F', t), 0);
+  if (tH + tF === 0) {
+    showToast("Veuillez indiquer au moins 1 T-shirt.");
+    return;
+  }
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+  const W = 210, M = 20;
+  let y = 20;
+
+  doc.setFillColor(200, 16, 46);
+  doc.rect(0, 0, W, 32, 'F');
+  doc.setTextColor(255,255,255);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(22);
+  doc.text('TEAM CLEM', W/2, 14, { align: 'center' });
+  doc.setFontSize(11);
+  doc.setFont('helvetica', 'normal');
+  doc.text('Bon de commande T-shirts — Lamotte-Beuvron 2026', W/2, 22, { align: 'center' });
+  doc.text('Retrait au CHEM — Meudon', W/2, 28, { align: 'center' });
+
+  y = 44;
+  doc.setTextColor(31, 56, 100);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(13);
+  doc.text('Titulaire', M, y);
+  y += 7;
+  doc.setTextColor(60,60,60);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(11);
+  doc.text(`Prénom : ${val('cavPrenom')}    Nom : ${val('cavNom')}`, M, y);
+  y += 10;
+
+  doc.setTextColor(31, 56, 100);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(13);
+  doc.text('Détail de la commande', M, y);
+  y += 8;
+
+  function drawSection(title, tailles, prefix, color) {
+    doc.setFillColor(...color);
+    doc.rect(M, y-5, W - 2*M, 7, 'F');
+    doc.setTextColor(255,255,255);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(11);
+    doc.text(title, M + 3, y);
+    y += 6;
+
+    doc.setTextColor(60,60,60);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(10);
+    let total = 0;
+    const lines = [];
+    tailles.forEach(t => {
+      const q = getQty(prefix, t);
+      if (q > 0) { lines.push(`Taille ${t} : ${q}`); total += q; }
+    });
+    if (lines.length === 0) {
+      doc.setTextColor(150,150,150);
+      doc.text('— Aucun T-shirt de ce modèle —', M + 3, y);
+      y += 6;
+    } else {
+      const half = Math.ceil(lines.length / 2);
+      for (let i = 0; i < half; i++) {
+        doc.text(lines[i], M + 3, y);
+        if (lines[i + half]) doc.text(lines[i + half], M + 90, y);
+        y += 5;
+      }
+      y += 1;
+      doc.setFont('helvetica', 'bold');
+      doc.setTextColor(31, 56, 100);
+      doc.text(`Sous-total : ${total} T-shirt(s)`, M + 3, y);
+      y += 7;
+    }
+    return total;
+  }
+
+  const totalH = drawSection('T-shirt HOMME (col rond)', TAILLES_HOMME, 'H', [31, 56, 100]);
+  y += 2;
+  const totalF = drawSection('T-shirt FEMME (col V)', TAILLES_FEMME, 'F', [200, 16, 46]);
+  y += 4;
+
+  doc.setFillColor(31, 56, 100);
+  doc.rect(M, y-5, W - 2*M, 10, 'F');
+  doc.setTextColor(255,255,255);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(13);
+  doc.text(`TOTAL : ${totalH + totalF} T-shirt(s)`, M + 3, y+1);
+  y += 14;
+
+  doc.setDrawColor(220,220,220);
+  doc.line(M, y, W - M, y); y += 6;
+  doc.setTextColor(80,80,80);
+  doc.setFont('helvetica', 'italic');
+  doc.setFontSize(9);
+  doc.text('Le commanditaire confirme la commande et s\'engage à la régler lors du retrait au CHEM — Meudon.', M, y);
+  y += 5;
+  const dateStr = new Date().toLocaleDateString('fr-FR', { day:'2-digit', month:'long', year:'numeric' });
+  doc.text(`Commande passée le ${dateStr}`, M, y);
+
+  function safe(s){ return (s||'').replace(/[^A-Za-z0-9_-]/g,'_'); }
+
+  doc.setTextColor(160,160,160);
+  doc.setFontSize(8);
+  doc.text('TEAM CLEM — Championnats de France Lamotte-Beuvron 2026', W/2, 287, { align: 'center' });
+
+  const filename = `Commande_TEAM_CLEM_${safe(val('cavPrenom'))}_${safe(val('cavNom')) || 'titulaire'}.pdf`;
+  doc.save(filename);
+  showToast("Bon de commande PDF généré ✓");
+}
+</script>
+</body>
+</html>
